@@ -102,14 +102,14 @@ fi
 
 # export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#ff00ff,bg=cyan,bold,underline"
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='underline'
-export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
+export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=100
 
 # Docker
 # Fix Docker on Apple silicon.
 # export DOCKER_DEFAULT_PLATFORM='linux/amd64'
 # export DOCKER_DEFAULT_PLATFORM=''
 
-# MISE
+# Mise
 # Prevent mise from overriding GOBIN so the manual GOBIN below takes effect.
 export MISE_GO_SET_GOBIN=false
 if command -v mise >/dev/null 2>&1; then
@@ -136,6 +136,7 @@ fi
 # Install: brew install awscli
 alias -- aws-sso-login='aws sso login'
 alias -- aws.my-core-dev='AWS_PROFILE="my-core-dev" aws'
+alias -- aws.my-core-prod='AWS_PROFILE="my-core-prod" aws'
 
 # GCP
 # Install: brew install --cask gcloud-cli
