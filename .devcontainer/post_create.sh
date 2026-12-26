@@ -2,14 +2,20 @@
 
 set -euo pipefail
 
-# Allow git and tools (e.g. pre-commit) to operate in this directory even if
-# the workspace is owned by a different user (common in dev containers).
-git config --global --add safe.directory "$(pwd)"
+# Shims for non-interactive programs such as editors, full activation for interactive shells.
+# shellcheck disable=SC2016  # must expand when the shell starts, not now.
+echo 'eval "$(mise activate bash --shims)"' >>~/.profile
+# shellcheck disable=SC2016  # must expand when the shell starts, not now.
+echo 'eval "$(mise activate bash)"' >>~/.bashrc
 
+mise trust .
+mise install
+# Do not block commits on branches without a hook config.
+mise exec -- prek install --allow-missing-config
+
+# Sign commits with the first key in the forwarded SSH agent. The key:: prefix avoids needing a key file.
 # See: https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials
-# Configure Git SSH commit signing using the forwarded SSH agent.
-# The private key lives on the host; use key:: prefix so no key file is needed.
-if command -v ssh-add > /dev/null 2>&1 && ssh-add -l > /dev/null 2>&1; then
+if ssh-add -l >/dev/null 2>&1; then
     pubkey="$(ssh-add -L | head -1)"
     git config --global user.signingkey "key::${pubkey}"
     git config --global gpg.format "ssh"
@@ -17,10 +23,10 @@ if command -v ssh-add > /dev/null 2>&1 && ssh-add -l > /dev/null 2>&1; then
 
     echo "Configured Git signing key from SSH agent."
 else
-    echo "Warning: No keys found in SSH agent. Git commit signing will not work." >&2
+    echo "Warning: No SSH agent or keys available. Git commit signing is not configured." >&2
 fi
 
 if [[ -f ".devcontainer/post_create.local.sh" ]]; then
-    # shellcheck disable=SC1091  # Reason: optional local hook may be absent during linting and is loaded only when present.
+    # shellcheck disable=SC1091  # optional file, may be absent during linting.
     source ".devcontainer/post_create.local.sh"
 fi

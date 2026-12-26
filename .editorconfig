@@ -1,0 +1,8 @@
+root = true
+
+# shfmt ignores this file if it gets any formatting flag, so do not pass it one.
+[*.{sh,zsh}]
+indent_style = space
+indent_size = 4
+case_indent = true
+binary_next_line = true

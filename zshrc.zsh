@@ -37,7 +37,7 @@ elif [[ -x "/usr/local/bin/brew" ]]; then
     eval "$(/usr/local/bin/brew shellenv)"
 elif [[ -x "/home/linuxbrew/.linuxbrew/bin/brew" ]]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-elif command -v brew > /dev/null 2>&1; then
+elif command -v brew >/dev/null 2>&1; then
     eval "$(brew shellenv)"
 else
     if [[ -o interactive ]]; then
@@ -53,7 +53,7 @@ fi
 # export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:${PATH}"
 
 # Prompt
-# shellcheck disable=SC2154,SC2016,SC2034  # Reason: PROMPT is evaluated by zsh prompt subsystem and not used directly in shell script flow.
+# shellcheck disable=SC2154,SC2016,SC2034  # PROMPT is evaluated by zsh prompt subsystem and not used directly in shell script flow.
 PROMPT='%F{green}%n%f %F{blue}%~%f %F{magenta}$(git_prompt_info)%f %# '
 
 autoload -Uz vcs_info
@@ -92,10 +92,10 @@ setopt share_history        # share history across all zsh sessions
 
 # Auto Suggestion via Homebrew
 # Install: brew install zsh-autosuggestions
-if command -v brew > /dev/null 2>&1; then
+if command -v brew >/dev/null 2>&1; then
     autosuggest_script="$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
     if [[ -f "${autosuggest_script}" ]]; then
-        # shellcheck disable=SC1090  # Reason: script is an optional Homebrew-installed plugin file loaded at runtime.
+        # shellcheck disable=SC1090  # script is an optional Homebrew-installed plugin file loaded at runtime.
         source "${autosuggest_script}"
     fi
 fi
@@ -112,9 +112,9 @@ export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 # MISE
 # Prevent mise from overriding GOBIN so the manual GOBIN below takes effect.
 export MISE_GO_SET_GOBIN=false
-if command -v mise > /dev/null 2>&1; then
+if command -v mise >/dev/null 2>&1; then
     eval "$(mise activate zsh)"
-    eval "$(mise activate zsh --shims)"
+    # eval "$(mise activate zsh --shims)"
 fi
 
 # Go
@@ -124,11 +124,11 @@ export GOBIN="${GOPATH}/bin"
 export PATH="${PATH}:${GOBIN}"
 export GOPRIVATE="github.com/min0625,gitlab.com/min0625"
 
-if command -v uv > /dev/null 2>&1; then
+if command -v uv >/dev/null 2>&1; then
     eval "$(uv generate-shell-completion zsh)"
 fi
 
-if command -v uvx > /dev/null 2>&1; then
+if command -v uvx >/dev/null 2>&1; then
     eval "$(uvx --generate-shell-completion zsh)"
 fi
 
