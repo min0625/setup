@@ -13,7 +13,7 @@ This is a personal developer dotfiles/setup repository targeting macOS (and Linu
 | [mise.toml](mise.toml), [mise.lock](mise.lock) | Pinned versions and checksums of the tools that the hooks need |
 | [.github/](.github/) | CI workflows and Dependabot configuration |
 | [.devcontainer/](.devcontainer/) | Dev container configuration and post-create script |
-| [aws_config.sample](aws_config.sample) | AWS SSO config template (copy to `~/.aws/config`) |
+| [aws_config.example.ini](aws_config.example.ini) | AWS SSO config template (merge into `~/.aws/config`) |
 | [Makefile](Makefile) | `make check` runs every hook on all files |
 
 ## Build / Lint

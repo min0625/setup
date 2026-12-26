@@ -23,7 +23,10 @@ abort() {
 setup_brew() {
     echo "Setting up Homebrew..."
 
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    # Download first: `set -e` misses a curl failure inside `bash -c "$(curl ...)"`.
+    local installer
+    installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    /bin/bash -c "${installer}"
 
     # Homebrew
     if [[ -x "/opt/homebrew/bin/brew" ]]; then
@@ -78,7 +81,8 @@ setup_zsh() {
         printf '%s\n' "${zshrc_include_line}" >>"${user_zshrc}"
     fi
 
-    git config --global include.path "${dotfiles_gitconfig}"
+    # Add our include without touching others; safe to rerun.
+    git config --global --fixed-value --replace-all include.path "${dotfiles_gitconfig}" "${dotfiles_gitconfig}"
     git config --global 'includeIf.gitdir/i:~/src/github.com/.path' "${dotfiles_gitconfig}"
 }
 
@@ -88,8 +92,6 @@ setup_mise() {
     curl -fsSL https://mise.run | sh
 
     export PATH="${PATH}:${HOME}/.local/bin"
-
-    mise self-update
 
     mise use --global go
     mise use --global terraform
