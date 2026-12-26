@@ -74,8 +74,8 @@ setup_zsh() {
         # This helps users know when the line was added and why it exists.
         local zshrc_comment
         zshrc_comment="# Load min0625 dotfiles (added $(date '+%Y-%m-%d %H:%M:%S'))"
-        printf '\n%s\n' "${zshrc_comment}" >> "${user_zshrc}"
-        printf '%s\n' "${zshrc_include_line}" >> "${user_zshrc}"
+        printf '\n%s\n' "${zshrc_comment}" >>"${user_zshrc}"
+        printf '%s\n' "${zshrc_include_line}" >>"${user_zshrc}"
     fi
 
     git config --global include.path "${dotfiles_gitconfig}"
@@ -97,9 +97,9 @@ setup_mise() {
     mise use --global k9s
     mise use --global uv
     mise use --global bun
+    mise use --global prek
 
     mise exec -- uv python install 3.14 --default || true
-    mise exec -- uv tool install pre-commit
 
     # mise use --global node # Install it manually.
 }

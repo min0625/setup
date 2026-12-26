@@ -1,3 +1,3 @@
 .PHONY: check
 check:
-	pre-commit run --show-diff-on-failure --color=always --all-files
+	prek run --all-files --show-diff-on-failure
