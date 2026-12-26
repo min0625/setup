@@ -100,10 +100,8 @@ setup_mise() {
     mise use --global uv
     mise use --global bun
     mise use --global prek
-
-    mise exec -- uv python install 3.14 --default || true
-
-    # mise use --global node # Install it manually.
+    mise use --global node
+    mise use --global python
 }
 
 main() {
