@@ -51,7 +51,7 @@ When you add a hook, add its tool to `mise.toml` instead of using a remote hook 
 
 ## Managed Tools (via [mise](https://mise.jdx.dev/))
 
-`setup.sh` installs these globally: go, terraform, kubectl, k9s, uv, bun, prek. In this repository, the versions in `mise.toml` take precedence.
+`setup.sh` installs these globally: go, terraform, kubectl, k9s, uv, bun, prek, node, python. In this repository, the versions in `mise.toml` take precedence.
 
 ## Locale
 

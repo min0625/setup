@@ -66,7 +66,8 @@ git_prompt_info() {
     [[ -n "${vcs_info_msg_0_}" ]] && print -n "${vcs_info_msg_0_}"
 }
 
-precmd() { vcs_info; }
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd vcs_info
 
 # Auto Completion
 autoload -Uz compinit && compinit -i
