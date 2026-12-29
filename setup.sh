@@ -35,8 +35,11 @@ setup_brew() {
         abort "brew not found after install"
     fi
 
+    # Without this, brew asks before upgrading, and answering "n" stops this script.
+    export HOMEBREW_NO_ASK=1
+
     brew update
-    brew upgrade
+    brew upgrade || echo "warning: brew upgrade failed; continuing" >&2
 
     brew install git
     brew install curl
@@ -47,7 +50,8 @@ setup_brew() {
     brew install zsh-autosuggestions
 
     if [[ "$(uname)" == "Darwin" ]]; then
-        brew install orbstack
+        # --adopt: take over an OrbStack.app that was installed by hand instead of failing.
+        brew install --cask --adopt orbstack
     fi
 }
 
@@ -61,10 +65,12 @@ setup_zsh() {
     local dotfiles_gitconfig="${dotfiles_dir}/.gitconfig"
 
     mkdir -p "$(dirname "${dotfiles_dir}")"
-    if [[ ! -d "${dotfiles_dir}" ]]; then
+    if [[ ! -e "${dotfiles_dir}/.git" ]]; then
         git clone "https://${dotfiles_repo}.git" "${dotfiles_dir}"
     else
-        git -C "${dotfiles_dir}" pull --ff-only
+        # Local changes or a feature branch can block the pull; keep the current version then.
+        git -C "${dotfiles_dir}" pull --ff-only \
+            || echo "warning: ${dotfiles_dir} was not updated; continuing" >&2
     fi
 
     touch "${user_zshrc}"
@@ -77,9 +83,9 @@ setup_zsh() {
         printf '%s\n' "${zshrc_include_line}" >>"${user_zshrc}"
     fi
 
-    # Add our include without touching others; safe to rerun.
+    # Add our includes without touching others; safe to rerun.
     git config --global --fixed-value --replace-all include.path "${dotfiles_gitconfig}" "${dotfiles_gitconfig}"
-    git config --global 'includeIf.gitdir/i:~/src/github.com/.path' "${dotfiles_gitconfig}"
+    git config --global --fixed-value --replace-all 'includeIf.gitdir/i:~/src/github.com/.path' "${dotfiles_gitconfig}" "${dotfiles_gitconfig}"
 }
 
 setup_mise() {

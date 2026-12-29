@@ -18,14 +18,14 @@ The script:
 - Includes [.gitconfig](.gitconfig) in the global Git config. **It sets my name and email as the commit author**, so change them if you are not me.
 - Installs [mise](https://mise.jdx.dev/) and the development tools listed in [setup.sh](setup.sh).
 
-> **Linux prerequisites:** `curl`, `git` and `zsh` are required. Homebrew is installed under `/home/linuxbrew/.linuxbrew`.
+> **Linux prerequisites:** `curl`, `git`, `zsh` and `libatomic` (needed by Node.js) are required. Homebrew is installed under `/home/linuxbrew/.linuxbrew`.
 >
 > Install them if missing:
 > ```bash
 > # Debian / Ubuntu
-> sudo apt install -y curl git zsh
+> sudo apt install -y curl git zsh libatomic1
 > # RHEL / Fedora
-> sudo dnf install -y curl git zsh
+> sudo dnf install -y curl git zsh libatomic
 > ```
 >
 > Make zsh the default shell (takes effect at the next login):
