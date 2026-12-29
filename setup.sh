@@ -7,11 +7,7 @@ if [ -z "${BASH_VERSION-}" ]; then
     exit 1
 fi
 
-# Abort on any error.
-set -eo pipefail
-
-# Abort on undefined variable.
-set -u
+set -euo pipefail
 
 [[ -n "${TRACE:-}" ]] && set -x
 

@@ -38,13 +38,13 @@ When you add a hook, add its tool to `mise.toml` instead of using a remote hook 
 
 - `check.yml` runs `make check`.
 - `codeql.yml` scans the workflows. CodeQL does not support shell scripts; `shellcheck` covers them.
-- `verify-lockfile.yml` checks `.github/workflows/actions.lock`. After changing any `uses:`, run `gh actions-lock` (install it once with `gh extension install github/gh-actions-lock`) and commit the lock file; never edit it by hand.
+- `verify-lockfile.yml` checks `.github/workflows/actions.lock`. After changing any `uses:`, run `gh actions-lock` (the dev container installs it; elsewhere, run `gh extension install github/gh-actions-lock` once) and commit the lock file; never edit it by hand.
 - [Dependabot](.github/dependabot.yml) opens monthly pull requests for action updates.
 
 ## Shell Script Conventions
 
-- Scripts that rely on Bash-specific behavior from the start should begin with a guard that exits unless Bash is running them (see `setup.sh`). The guard checks no version, and it uses `[` because other shells may lack `[[ ]]`
-- Use `set -eo pipefail` and `set -u` in scripts that are executed. Leave them out of `zshrc.zsh`: it is sourced, so they would stay on in the interactive shell, where one failed command would close it
+- `setup.sh` begins with a guard that exits unless Bash is running it. Other scripts do not need one. The guard checks no version, and it uses `[` because other shells may lack `[[ ]]`
+- Use `set -euo pipefail` in scripts that are executed. Leave it out of `zshrc.zsh`: that file is sourced, so the options would stay on in the interactive shell, where one failed command would close it
 - Support `TRACE=1` for debug output via `[[ -n "${TRACE:-}" ]] && set -x`
 - Use `[[ ]]` for conditionals when writing Bash-targeted scripts
 - Indent shell scripts with spaces; `prek` formats them with `shfmt`, which reads its options from [.editorconfig](.editorconfig). Do not pass formatting flags to `shfmt`: any of them makes it ignore that file

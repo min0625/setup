@@ -1,8 +1,27 @@
 root = true
 
+[*]
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
 # shfmt ignores this file if it gets any formatting flag, so do not pass it one.
 [*.{sh,zsh}]
 indent_style = space
 indent_size = 4
 case_indent = true
 binary_next_line = true
+
+[*.json]
+indent_style = space
+indent_size = 2
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[.gitconfig]
+indent_style = tab
+
+[Makefile]
+indent_style = tab
