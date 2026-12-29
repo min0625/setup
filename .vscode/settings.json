@@ -1,8 +1,11 @@
 {
-    "[shellscript]": {
-        "editor.defaultFormatter": "mkhl.shfmt",
-        "editor.formatOnSave": true,
-        "editor.insertSpaces": true,
-        "editor.tabSize": 4
-    }
+  "[shellscript]": {
+    "editor.defaultFormatter": "mkhl.shfmt",
+    "editor.formatOnSave": true
+  },
+
+  // The extension skips zsh files by default, but `make check` lints zshrc.zsh.
+  "shellcheck.ignorePatterns": {
+    "**/*.zsh": false
+  }
 }
