@@ -1,10 +1,6 @@
-# MacOS and Windows system files
+# macOS and Windows system files
 .DS_Store
 Thumbs.db
-
-# VS Code
-# .vscode/
-# !.vscode/extensions.json
 
 # JetBrains IDEs
 .idea/

@@ -1,7 +1,6 @@
 name: Check
 
-# Also run on main to fill the mise cache: a pull request cannot read the caches of other
-# pull requests.
+# Also run on main: a pull request can read only its own caches and those of main.
 on:
   push:
     branches:
@@ -26,10 +25,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 0 # gitleaks-history scans only fetched commits
+          fetch-depth: 0 # gitleaks-history scans all commits
+          persist-credentials: false
 
       - name: Install mise
-        uses: jdx/mise-action@v5.6.2
+        uses: jdx/mise-action@v5.8.0
 
       - name: Run check
         run: make check

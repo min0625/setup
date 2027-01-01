@@ -15,10 +15,12 @@ mise install
 # Do not block commits on branches without a hook config.
 mise exec -- prek install --allow-missing-config
 
-# Sign commits with the first key in the forwarded SSH agent. The key:: prefix avoids needing a key file.
+# Sign commits with the first key in the forwarded SSH agent. The `key::` prefix avoids needing a
+# key file.
 # See: https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials
 if ssh-add -l >/dev/null 2>&1; then
-    # Create this file so that --global writes here. If it created ~/.gitconfig, VS Code would not copy the host's.
+    # Create this file so that `--global` writes here. If it created ~/.gitconfig, VS Code would not
+    # copy the host's.
     mkdir -p ~/.config/git
     touch ~/.config/git/config
     pubkey="$(ssh-add -L | head -1)"
@@ -31,13 +33,15 @@ else
     echo "Warning: No SSH agent or keys available. Git commit signing is not configured." >&2
 fi
 
-# Global, not in mise.toml: CI does not need gh. The extension updates .github/workflows/actions.lock.
+# Global, not in mise.toml: CI does not need gh. The extension updates
+# .github/workflows/actions.lock.
 mise use -g gh
 mise exec -- gh extension install github/gh-actions-lock
 
 # Personal tools. Keep them after the project setup, so that a failed download cannot skip it.
 curl -fsSL https://claude.ai/install.sh | bash
-# Global, not in mise.toml: general tools, some only for manual use, that CI does not need. ponytail's hooks also need node.
+# Global, not in mise.toml: general tools, some only for manual use, that CI does not need.
+# ponytail's hooks also need node.
 mise use -g node python uv
 
 mise exec -- uv tool install -p 3.13 serena-agent
@@ -54,7 +58,8 @@ claude mcp add-json --scope user github '{"type":"http","url":"https://api.githu
 
 mise exec -- npx -y ctx7 setup --claude --mcp --oauth -y
 
-# Optional per-user steps, not in version control. Keep them last, so that they can use and override everything above.
+# Optional per-user steps, not in version control. Keep them last, so that they can use and override
+# everything above.
 if [[ -f ".devcontainer/post_create.local.sh" ]]; then
     # shellcheck disable=SC1091  # optional file, may be absent during linting.
     source ".devcontainer/post_create.local.sh"
