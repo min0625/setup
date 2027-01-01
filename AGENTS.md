@@ -1,4 +1,4 @@
-# Agent Instructions
+# Agent Guidelines
 
 This is a personal developer dotfiles/setup repository targeting macOS (and Linux).
 
@@ -39,7 +39,7 @@ When you add a hook, add its tool to `mise.toml` instead of using a remote hook 
 - `check.yml` runs `make check`.
 - `codeql.yml` scans the workflows. CodeQL does not support shell scripts; `shellcheck` covers them.
 - `verify-lockfile.yml` checks `.github/workflows/actions.lock`. After changing any `uses:`, run `gh actions-lock` (the dev container installs it; elsewhere, run `gh extension install github/gh-actions-lock` once) and commit the lock file; never edit it by hand.
-- [Dependabot](.github/dependabot.yml) opens monthly pull requests for action updates.
+- [Dependabot](.github/dependabot.yml) opens monthly pull requests for action updates: one for all minor and patch updates, and one for each major update. Each also updates `actions.lock`.
 
 ## Shell Script Conventions
 
